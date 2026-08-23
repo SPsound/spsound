@@ -5,24 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S.P. SOUND | Best DJ & Sound System</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
         body { background-color: #0f0f0f; color: #fff; text-align: center; }
         
-        /* Header / Banner */
-        header { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000') center/cover; padding: 80px 20px; }
+        header { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000') center/cover; padding: 60px 20px; }
         h1 { font-size: 3rem; color: #ff0055; text-transform: uppercase; letter-spacing: 2px; }
         p.tagline { font-size: 1.2rem; color: #ddd; margin-top: 10px; }
         
-        /* Services Section */
         .container { padding: 40px 20px; max-width: 900px; margin: auto; }
         h2 { font-size: 2rem; color: #00e5ff; margin-bottom: 20px; border-bottom: 2px solid #00e5ff; display: inline-block; padding-bottom: 5px; }
         
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-        .card { background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; }
-        .card h3 { color: #ffcc00; margin-bottom: 10px; }
+        /* Video Gallery Grid */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+        .video-card { background: #1a1a1a; padding: 15px; border-radius: 10px; border: 1px solid #333; }
+        .video-card video { width: 100%; height: 180px; border-radius: 6px; object-fit: cover; }
+        .video-card p { color: #ffcc00; margin-top: 10px; font-weight: bold; }
         
-        /* Contact & Booking Button */
-        .contact-box { background: #222; padding: 30px; border-radius: 10px; margin-top: 40px; }
+        /* Contact Box */
+        .contact-box { background: #222; padding: 30px; border-radius: 10px; margin-top: 40px; border: 1px solid #00e5ff; }
         .btn-call { display: inline-block; background: #25d366; color: #fff; padding: 12px 30px; text-decoration: none; font-size: 1.2rem; border-radius: 50px; font-weight: bold; margin-top: 15px; }
         .btn-call:hover { background: #1ebd56; }
         
@@ -37,29 +37,46 @@
     </header>
 
     <div class="container">
-        <h2>आमच्या सेवा (Services)</h2>
-        <div class="services-grid">
-            <div class="card">
-                <h3>🔊 हेव्ही बेस DJ सिस्टीम</h3>
-                <p>हाय-क्वालिटी बेस आणि शार्प साऊंड अनुभवा.</p>
+        <h2>आमचे लाईव्ह व्हिडिओ (Videos)</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <video controls><source src="Video 1.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो १</p>
             </div>
-            <div class="card">
-                <h3>💡 लाईटिंग व लेझर शो</h3>
-                <p>कार्यक्रमाला भव्य रूप देण्यासाठी आकर्षक लाईट्स.</p>
+            <div class="video-card">
+                <video controls><source src="Video 2.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो २</p>
             </div>
-            <div class="card">
-                <h3>🎤 लाईव्ह लाईट & माईक सेट</h3>
-                <p>भाषणे, स्टेज शो आणि सांस्कृतिक कार्यक्रमांसाठी व्यवस्था.</p>
+            <div class="video-card">
+                <video controls><source src="Video 3.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो ३</p>
+            </div>
+            <div class="video-card">
+                <video controls><source src="Video 4.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो ४</p>
+            </div>
+            <div class="video-card">
+                <video controls><source src="Video 5.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो ५</p>
+            </div>
+            <div class="video-card">
+                <video controls><source src="Video 6.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो ६</p>
+            </div>
+            <div class="video-card">
+                <video controls><source src="Video 7.mp4" type="video/mp4"></video>
+                <p>🎥 डीजे लाईव्ह शो ७</p>
             </div>
         </div>
 
         <div class="contact-box">
             <h2>बुकिंगसाठी संपर्क करा</h2>
-            <p style="margin-top: 10px; font-size: 1.1rem;">तुमच्या खास प्रसंगाला संगीताचा तडका देण्यासाठी आजच बुकिंग करा!</p>
-            <p style="margin-top: 15px;"><strong>पत्ता:</strong> [तुमचा गाव/शहराचा पत्ता]</p>
+            <p style="margin-top: 15px; font-size: 1.1rem;"><strong>पत्ता:</strong> [कंदलगाव राधानगरी/कोल्हापूर]</p>
+            <p style="margin-top: 10px; font-size: 1.1rem;"><strong>मोबाईल १:</strong> 919423045836</p>
+            <p style="margin-top: 5px; font-size: 1.1rem;"><strong>मोबाईल २:</strong> [8956919193]</p>
             
-            <!-- WhatsApp Booking Link -->
-            <a href="https://wa.me/910000000000?text=मला%20S.P.%20SOUND%20बुकिंगबद्दल%20माहिती%20हवी%20आहे." class="btn-call" target="_blank">
+            <!-- WhatsApp Link -->
+            <a href="https://wa.me/919423045836?text=मला%20S.P.%20SOUND%20बुकिंगबद्दल%20माहिती%20हवी%20आहे." class="btn-call" target="_blank">
                 📱 WhatsApp वर बुकिंग करा
             </a>
         </div>
