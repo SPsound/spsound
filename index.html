@@ -118,27 +118,59 @@
     </footer>
 
     <script>
-        // आजची तारीख काढून कॅलेंडरमध्ये मागील तारखा बंद (Disable) करणे
-        window.onload = function() {
-            window.onload = function() {
-    // १. आजच्या आधीच्या (गेलेल्या) तारखा बंद करणे
-    var today = new Date().toISOString().split('T')[0];
-    var dateInput = document.getElementById("date");
-    dateInput.setAttribute('min', today);
-// २. आधीच बुक झालेल्या तारखांची यादी (YYYY-MM-DD फॉरमॅट)
-    var bookedDates =
+    // १. आधीच बुक झालेल्या तारखांची यादी इथे टाका (YYYY-MM-DD फॉरमॅट)
+    var bookedDates = [
+        "2026-09-10",
+        "2026-09-15",
         "2026-09-25"
-// ३. जर ग्राहकाने बुक झालेली तारीख निवडली, तर Alert दाखवून तारीख रीसेट करणे
-    dateInput.addEventListener("change", function() {
-        if (bookedDates.includes(this.value)) {
-            alert("⚠️ माफ करा! " + this.value + " या तारखेचे बुकिंग आधीच पूर्ण झाले आहे. कृपया दुसरी तारीख निवडा.");
-            this.value = ""; // निवडलेली तारीख काढून टाकणे
+    ];
+
+    window.onload = function() {
+        var dateInput = document.getElementById("date");
+        
+        // आजच्या आधीच्या (गेलेल्या) तारखा बंद करणे
+        var today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // तारीख निवडल्यावर ती बुक आहे का ते तपासणे
+        dateInput.addEventListener("input", function() {
+            var selectedDate = this.value;
+            if (bookedDates.includes(selectedDate)) {
+                alert("❌ ही तारीख (" + selectedDate + ") आधीच बुक झाली आहे! कृपया दुसरी तारीख निवडा.");
+                this.value = ""; // तारीख रीसेट होईल
+            }
+        });
+    };
+
+    // WhatsApp बुकिंग पाठवणे
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+        
+        var name = document.getElementById('name').value;
+        var phone = document.getElementById('phone').value;
+        var eventType = document.getElementById('eventType').value;
+        var date = document.getElementById('date').value;
+        var address = document.getElementById('address').value;
+        
+        // जर निवडलेली तारीख बुक असेल तर फॉर्म सबमिट होणार नाही
+        if (bookedDates.includes(date)) {
+            alert("❌ माफ करा! ही तारीख आधीच बुक झाली आहे. कृपया दुसरी तारीख निवडून बुकिंग करा.");
+            return false;
         }
-    });
-};
-            var today = new Date().toISOString().split('T')[0];
-            document.getElementById("date").setAttribute('min', today);
-        };
+
+        var whatsappNumber = "919423045836";
+        
+        var message = "नमस्कार S.P. SOUND,%0A%0Aमला बुकिंग करायचे आहे:%0A" +
+                      "👤 *नाव:* " + name + "%0A" +
+                      "📞 *मोबाईल:* " + phone + "%0A" +
+                      "🎉 *कार्यक्रम:* " + eventType + "%0A" +
+                      "📅 *तारीख:* " + date + "%0A" +
+                      "📍 *ठिकाण:* " + address;
+                      
+        var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + message;
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
 
         // WhatsApp बुकिंग फंक्शन
         function sendToWhatsApp(event) {
