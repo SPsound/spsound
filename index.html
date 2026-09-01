@@ -125,13 +125,10 @@
     var today = new Date().toISOString().split('T')[0];
     var dateInput = document.getElementById("date");
     dateInput.setAttribute('min', today);
-
-    // २. आधीच बुक झालेल्या तारखांची यादी (YYYY-MM-DD फॉरमॅट)
+// २. आधीच बुक झालेल्या तारखांची यादी (YYYY-MM-DD फॉरमॅट)
     var bookedDates = [
-        "2026-09-25"
-    ];
-
-    // ३. जर ग्राहकाने बुक झालेली तारीख निवडली, तर Alert दाखवून तारीख रीसेट करणे
+        "2026-09-25"];
+// ३. जर ग्राहकाने बुक झालेली तारीख निवडली, तर Alert दाखवून तारीख रीसेट करणे
     dateInput.addEventListener("change", function() {
         if (bookedDates.includes(this.value)) {
             alert("⚠️ माफ करा! " + this.value + " या तारखेचे बुकिंग आधीच पूर्ण झाले आहे. कृपया दुसरी तारीख निवडा.");
