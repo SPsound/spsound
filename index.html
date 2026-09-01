@@ -126,8 +126,8 @@
     var dateInput = document.getElementById("date");
     dateInput.setAttribute('min', today);
 // २. आधीच बुक झालेल्या तारखांची यादी (YYYY-MM-DD फॉरमॅट)
-    var bookedDates = [
-        "2026-09-25"];
+    var bookedDates =
+        "2026-09-25"
 // ३. जर ग्राहकाने बुक झालेली तारीख निवडली, तर Alert दाखवून तारीख रीसेट करणे
     dateInput.addEventListener("change", function() {
         if (bookedDates.includes(this.value)) {
