@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S.P. SOUND & Event Planing | Best DJ & Sound System</title>
+    <title>S.P. SOUND | Best DJ & Sound System</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
         body { background-color: #0f0f0f; color: #fff; text-align: center; }
@@ -35,8 +35,8 @@
         .contact-box { background: #222; padding: 25px; border-radius: 10px; margin-top: 40px; border: 1px solid #00e5ff; text-align: center; }
         .social-links { margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .btn-social { display: inline-block; padding: 12px 20px; border-radius: 30px; font-weight: bold; text-decoration: none; color: #fff; font-size: 1rem; }
-        .btn-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .btn-fb { background: #1877f2; }
+        .btn-social.btn-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-social.btn-fb { background: #1877f2; }
         
         footer { margin-top: 40px; padding: 15px; background: #050505; color: #777; font-size: 0.9rem; text-align: center; }
     </style>
@@ -44,13 +44,11 @@
 <body>
 
     <header>
-        <img src="logo.jpeg" alt="S.P. SOUND Logo" style="height: 100px; width: auto; margin-bottom: 15px;">
-        <h1>S.P. SOUND </h1>
-        <h1> EVENT PLANING </h1>
+        <h1>S.P. SOUND</h1>
+        <h1>Event Planing</h1>
         <p class="tagline">लग्नकार्ये, वाढदिवस, मिरवणूक व सर्व कार्यक्रमांसाठी उत्कृष्ट DJ व साऊंड सिस्टीम!</p>
     </header>
-    </h1>DJ SATISH & DJ SHREE</h1>
-
+         <h1>DJ SATISH & DJ SHREE</h1>
     <div class="container">
         
         <!-- Online Booking Form -->
@@ -71,17 +69,18 @@
                         <option value="लग्नकार्य (Wedding)">लग्नकार्य (Wedding)</option>
                         <option value="वाढदिवस (Birthday)">वाढदिवस (Birthday)</option>
                         <option value="मिरवणूक (Rally)">मिरवणूक (Rally)</option>
-                        <option Value="गणेशोत्सव (Ganeshusthav)">गणेशोत्सव (Ganeshusthav)</option>
                         <option value="इतर कार्यक्रम (Other)">इतर कार्यक्रम</option>
+                         <option value="गणेशोत्सव (Ganeshusthav)">गणेशोत्सव (Ganeshusthva)</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>कार्यक्रमाची तारीख:</label>
+                    <!-- गेलेल्‍या तारखा बंद करण्यासाठी min सेट केले आहे -->
                     <input type="date" id="date" required>
                 </div>
                 <div class="form-group">
                     <label>कार्यक्रमाचे ठिकाण / पत्ता:</label>
-                    <textarea id="address" rows="2" placeholder="उदा. कंदलगाव " required></textarea>
+                    <textarea id="address" rows="2" placeholder="उदा. कोल्हापूर" required></textarea>
                 </div>
                 <button type="submit" class="btn-submit">📲 बुकिंग पाठवा (WhatsApp)</button>
             </form>
@@ -102,8 +101,8 @@
         <!-- Direct Contact & Social Info -->
         <div class="contact-box">
             <h2>संपर्क आणि सोशल मीडिया</h2>
-            <p style="margin-top: 15px; font-size: 1.1rem;"><strong>मोबाईल:</strong> +91   9423045836/8956919193</p>
-            <p style="margin-top: 5px; font-size: 1.1rem;"><strong>पत्ता:</strong>कंदलगाव राधानगरी कोल्हापूर, महाराष्ट्र</p>
+            <p style="margin-top: 15px; font-size: 1.1rem;"><strong>मोबाईल:</strong> +91 919423045836/8956919193</p>
+            <p style="margin-top: 5px; font-size: 1.1rem;"><strong>पत्ता:कंदलगाव ता: राधानगरी</strong> कोल्हापूर, महाराष्ट्र</p>
             
             <!-- Social Media Buttons -->
             <div class="social-links">
@@ -118,8 +117,14 @@
         <p>© 2026 S.P. SOUND. All Rights Reserved.</p>
     </footer>
 
-    <!-- JavaScript code for WhatsApp Booking -->
     <script>
+        // आजची तारीख काढून कॅलेंडरमध्ये मागील तारखा बंद (Disable) करणे
+        window.onload = function() {
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById("date").setAttribute('min', today);
+        };
+
+        // WhatsApp बुकिंग फंक्शन
         function sendToWhatsApp(event) {
             event.preventDefault();
             
